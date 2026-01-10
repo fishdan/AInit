@@ -1,11 +1,23 @@
 # 🚀 AI-Assisted Developer Setup (Beginner Friendly)
 
 **Goal:**
-By the end of this guide, you will be able to **clone this repository from the command line**.
+By the end of this guide, you will be able to tell your AI assistant **clone this repository from the command line**.
 
 If you can do that, your setup is working ✅
 
-This guide is designed for **non-technical users** and assumes you will use **AI (Codex)** to help you along the way.
+This guide is designed for **non-technical users** and assumes you will use **AI** to help you along the way.  If you get stuck anywhere, tell chatGPT that you are following these directions and where you are stuck.
+
+---
+
+## TL;DR Checklist
+
+- OpenAI + GitHub accounts created
+- (Windows) Install WSL Ubuntu; verify with `wsl -l -v`; reopen VS Code in WSL
+- Install VS Code; add Codex + Remote – WSL extensions; set Codex to Agent (Full Access)
+- Check Git: `git --version` (install if missing)
+- Clone via HTTPS: `git clone https://github.com/fishdan/AInit.git && cd AInit`
+- Set up SSH keys; test: `ssh -T git@github.com`
+- Final test: branch `<username>_YYYYMMDD`, append `<username> YYYYMMDD` to `lastinstall.md`, commit, push, merge
 
 ---
 
@@ -29,7 +41,7 @@ This guide is designed for **non-technical users** and assumes you will use **AI
 
 > ⚠️ **Windows users:**
 > You will use **WSL (Windows Subsystem for Linux)**.
-> This gives you the same command line developers use on Macs and servers and avoids Windows-specific issues later.
+> This gives you the same powerful command line developers use on Macs and servers and avoids Windows-specific issues later.
 
 ---
 
@@ -37,12 +49,12 @@ This guide is designed for **non-technical users** and assumes you will use **AI
 
 These steps must be done in a web browser.
 
-### 0.1 Create an OpenAI Account
+### 0.1 Create an OpenAI Account if you don't have one.
 
 1. Go to: [https://chat.openai.com](https://chat.openai.com)
 2. Sign up and log in successfully
 
-### 0.2 Create a GitHub Account
+### 0.2 Create a GitHub Account if you don't have one
 
 1. Go to: [https://github.com/join](https://github.com/join)
 2. Create a free account
@@ -53,18 +65,7 @@ You can log into both OpenAI and GitHub in your browser.
 
 ---
 
-## Step 1 — Install Visual Studio Code
-
-1. Go to: [https://code.visualstudio.com/](https://code.visualstudio.com/)
-2. Download and install **Visual Studio Code**
-3. Open VS Code
-
-✅ **Checkpoint:**
-You see a window titled *Visual Studio Code*.
-
----
-
-## Step 2 — Windows Users: Install WSL (Skip if on Mac/Linux)
+## Step 1 — Windows Users: Install WSL (Skip if on Mac/Linux)
 
 > You only need to do this once.
 
@@ -88,11 +89,27 @@ username@computer:~$
 ⚠️ **Important:**
 From now on, **run all commands inside the Ubuntu / WSL terminal**, not PowerShell.
 
+Quick check WSL is ready:
+
+* In PowerShell: `wsl -l -v` (Ubuntu should show as running)
+* Inside Ubuntu: `uname -a` (should show a Linux kernel)
+
+---
+
+## Step 2 — Install Visual Studio Code
+
+1. Go to: [https://code.visualstudio.com/](https://code.visualstudio.com/)
+2. Download and install **Visual Studio Code** (Windows users install it on Windows)
+3. Open VS Code
+
+✅ **Checkpoint:**
+You see a window titled *Visual Studio Code*.
+
 ---
 
 ## Step 3 — Open a Terminal in VS Code
 
-We want VS Code and the terminal connected.
+We want VS Code and the terminal connected. If you’re on Windows, you’ll be prompted to work in WSL—say yes when asked to “Reopen in WSL.”
 
 1. Open VS Code
 2. Open the Terminal:
@@ -101,7 +118,7 @@ We want VS Code and the terminal connected.
 3. Make sure the terminal is:
 
    * macOS/Linux: default is fine
-   * Windows: **WSL / Ubuntu**
+   * Windows: **WSL / Ubuntu** (install the “Remote – WSL” extension if prompted)
 
 ✅ **Checkpoint:**
 You can type commands and press Enter.
@@ -120,15 +137,21 @@ You can chat with Codex inside VS Code.
 
 ---
 
-## Step 5 — Put Codex in Agent Mode (Important)
+## Step 5 — Put Codex into Full Agent Mode (Important)
 
-Copy and paste this **exactly** into Codex:
+Under the chat window for codex, you'll see a dropdown (usually 2nd from left) that has an option in it that says Agent (Full Access).  Select that.  You may get a warning message.  Confirm this is what we want.
+
+Copy and paste this **exactly** into the Codex:
 
 ```
 You are my coding agent.
 You can run terminal commands, create files, and explain what you're doing.
 Ask me before doing anything destructive.
 Guide me step by step.
+
+The first thing I want to do is set up passwordless sudo to enable you to be more effective.  Help me get that set up.
+
+When that's done test that you can use passwordless 
 ```
 
 Codex should acknowledge and begin helping interactively.
@@ -137,29 +160,7 @@ Codex should acknowledge and begin helping interactively.
 
 ## Step 6 — Install Git (If Needed)
 
-In the VS Code terminal, run:
-
-```bash
-git --version
-```
-
-If Git is **not found**, install it:
-
-### macOS
-
-```bash
-brew install git
-```
-
-### Ubuntu / WSL
-
-```bash
-sudo apt update
-sudo apt install -y git
-```
-
-✅ **Checkpoint:**
-`git --version` prints a version number.
+Ask codex "Is git installed?  If not tell me the commands I need to enter in the command line to install it.  Because it will involve sudo powers I have to do it myself."
 
 ---
 
@@ -168,8 +169,8 @@ sudo apt install -y git
 This uses HTTPS and works without SSH.
 
 ```bash
-git clone https://github.com/YOUR_ORG/YOUR_REPO.git
-cd YOUR_REPO
+git clone https://github.com/fishdan/AInit.git
+cd AInit
 ```
 
 ✅ **SUCCESS if:**
@@ -216,14 +217,20 @@ Hi USERNAME! You've successfully authenticated.
 
 ---
 
-## Step 9 — FINAL TEST: Clone Using SSH (Pro Mode)
+## Step 9 — FINAL TEST: Push a Change from a Branch (Pro Mode)
 
-```bash
-git clone git@github.com:YOUR_ORG/YOUR_REPO.git
-```
+Tell Codex to do the following (or have it give you the exact commands):
+
+1. Confirm your Git username (set one if missing): `git config user.name`
+2. Create a branch named `<your-git-username>_YYYYMMDD` (e.g., `alice_20240624`)
+3. Append a line to `lastinstall.md` with: `<your-git-username> YYYYMMDD`  
+   Example: `echo \"$(git config user.name) $(date +%Y%m%d)\" >> lastinstall.md`
+4. Commit the change
+5. Push the branch to GitHub
+6. Open a PR and merge it (or merge from the CLI if you prefer)
 
 ✅ **FINAL SUCCESS:**
-You can clone this repo using SSH.
+Your branch is merged and `lastinstall.md` shows your username and today’s date.
 
 At this point:
 
