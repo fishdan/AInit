@@ -2,3 +2,9 @@
 - Added `speckit/constitution.md` for safety and workflow rules
 - Added `speckit/README.md` to explain specs usage
 - Added `speckit/specs/001-fork-to-personal/{userstory,plan,tasks}.ai` to guide forking this repo to a personal fork over SSH
+
+2026-12-03 Update – Machine check-in hook step
+- Added a MACHINE CHECK-IN HOOK section to repo-local `start.ai`
+- Added `scripts/check-checkin-hook.sh` and `scripts/check-checkin-hook.ps1` (copied from fishdan-terraform main)
+- Spec: `speckit/specs/002-machine-checkin-hook/spec.md`
+
